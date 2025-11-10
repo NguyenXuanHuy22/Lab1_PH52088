@@ -7,12 +7,8 @@ import android.app.Activity;
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
-
-
-
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-
 
 import com.example.demo.DTO.CatDTO;
 import com.example.demo.R;
@@ -20,8 +16,9 @@ import com.example.demo.R;
 import java.util.ArrayList;
 
 public class CatAdapter extends RecyclerView.Adapter<CatAdapter.MyViewHolder> {
-    Context context;
-    ArrayList<CatDTO> list;
+    private Context context;
+    private ArrayList<CatDTO> list;
+
     public CatAdapter(Context context, ArrayList<CatDTO> list) {
         this.context = context;
         this.list = list;
@@ -30,7 +27,6 @@ public class CatAdapter extends RecyclerView.Adapter<CatAdapter.MyViewHolder> {
     @NonNull
     @Override
     public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        //return null;
         LayoutInflater inflater = ((Activity) context).getLayoutInflater();
         View v = inflater.inflate(R.layout.item_category, parent, false);
         return new MyViewHolder(v);
@@ -38,26 +34,19 @@ public class CatAdapter extends RecyclerView.Adapter<CatAdapter.MyViewHolder> {
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
-        //lấy thông tin của 1 dòng trong list
         CatDTO catDTO = list.get(position);
-        // vắn vào holder
         holder.tv_id.setText(String.valueOf(catDTO.getId()));
         holder.tv_name.setText(catDTO.getName());
-        // nút sửa, nút xoá
-        holder.img_edit.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                // code xử lý khi click vào nút sửa
-            }
-        });
-        holder.img_delete.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                //code xử lý khi click vào nút xoá
-            }
+
+        // Xử lý nút sửa
+        holder.img_edit.setOnClickListener(v -> {
+            // TODO: Thêm code sửa
         });
 
-
+        // Xử lý nút xóa
+        holder.img_delete.setOnClickListener(v -> {
+            // TODO: Thêm code xóa
+        });
     }
 
     @Override
@@ -67,7 +56,8 @@ public class CatAdapter extends RecyclerView.Adapter<CatAdapter.MyViewHolder> {
 
     public static class MyViewHolder extends RecyclerView.ViewHolder {
         TextView tv_id, tv_name;
-        ImageView img_edit, img_delete; // khai báo biến để ánh xạ view 1 dòng
+        ImageView img_edit, img_delete;
+
         public MyViewHolder(View itemView) {
             super(itemView);
             tv_id = itemView.findViewById(R.id.tv_id);
