@@ -20,7 +20,7 @@
         android:layout_marginTop="16dp"/>
 
     <Button
-        android:id="@+id/btnCategory"
+        android:id="@+id/btnProduct"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Xem danh mục"
@@ -35,7 +35,7 @@
         android:layout_height="0dp"
         android:orientation="vertical"
         app:layout_constraintTop_toBottomOf="@id/tv_title"
-        app:layout_constraintBottom_toTopOf="@id/btnCategory"
+        app:layout_constraintBottom_toTopOf="@id/btnProduct"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>

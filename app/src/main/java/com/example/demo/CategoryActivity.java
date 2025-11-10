@@ -1,10 +1,13 @@
 package com.example.demo;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.ListAdapter;
 import android.widget.ListView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.demo.Adapter.CatAdapter;
 import com.example.demo.DAO.CatDAO;
@@ -14,7 +17,7 @@ import com.example.demo.R;
 import java.util.ArrayList;
 
 public class CategoryActivity extends AppCompatActivity {
-    ListView lvCategory;
+    RecyclerView rcCategory;
     ArrayList<CatDTO> list;
     CatAdapter adapter;
     CatDAO catDAO;
@@ -24,11 +27,15 @@ public class CategoryActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_category);
 
-        lvCategory = findViewById(R.id.lvCategory);
-        catDAO = new CatDAO(this);
+        rcCategory = findViewById(R.id.rc_category);
+        rcCategory.setLayoutManager(new LinearLayoutManager(this));
 
+        catDAO = new CatDAO(this);
         list = catDAO.getAllCat();
+
+        Log.d("CategoryActivity", "Số danh mục: " + list.size());
+
         adapter = new CatAdapter(this, list);
-        lvCategory.setAdapter((ListAdapter) adapter);
+        rcCategory.setAdapter(adapter);
     }
 }

@@ -1,6 +1,8 @@
 package com.example.demo
 
+import android.content.Intent
 import android.os.Bundle
+import android.widget.Button
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -16,6 +18,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var list: ArrayList<CatDTO>
     private lateinit var adapter: CatAdapter
     private lateinit var catDAO: CatDAO
+    private lateinit var btnProduct: Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -24,6 +27,7 @@ class MainActivity : AppCompatActivity() {
 
         // Ánh xạ view
         rc_cat = findViewById(R.id.rc_cat)
+        btnProduct = findViewById(R.id.btnProduct)
 
         // Khởi tạo DAO
         catDAO = CatDAO(this)
@@ -39,5 +43,10 @@ class MainActivity : AppCompatActivity() {
 
         // Gắn adapter vào RecyclerView
         rc_cat.adapter = adapter
+
+        btnProduct.setOnClickListener {
+            val intent = Intent(this, ProductActivity::class.java)
+            startActivity(intent)
+        }
     }
 }
